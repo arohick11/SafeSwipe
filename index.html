@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Card Fraud Detection System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page">
+        <header class="app-header">
+            <div class="brand">
+                <img class="brand-logo" src="./assets/safeswipe-logo.svg" alt="SafeSwipe shield logo" width="56" height="56" loading="lazy">
+                <div class="brand-text">
+                    <h1>SafeSwipe</h1>
+                    <p>Real-time transaction monitoring and risk assessment</p>
+                </div>
+            </div>
+
+            <div class="user-profile user-profile--compact" aria-live="polite">
+                <div class="user-avatar" id="user-avatar" aria-hidden="true">S</div>
+                <button type="button" class="signout-btn" id="signout-btn" aria-label="Sign out">Sign out</button>
+            </div>
+        </header>
+
+        <main class="card">
+            <nav class="tab-bar" role="tablist" aria-label="Transaction navigation">
+                <button class="tab active" role="tab" aria-selected="true" data-target="submit" id="tab-submit">
+                    <span class="tab-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 6H4C2.9 6 2 6.9 2 8V16C2 17.1 2.9 18 4 18H20C21.1 18 22 17.1 22 16V8C22 6.9 21.1 6 20 6Z" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 10H22" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    Submit Transaction
+                </button>
+                <button class="tab" role="tab" aria-selected="false" data-target="all" id="tab-all">
+                    <span class="tab-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 7H20" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M4 12H20" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M4 17H20" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    All Transactions
+                </button>
+                <button class="tab" role="tab" aria-selected="false" data-target="flags" id="tab-flags">
+                    <span class="tab-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 4V20" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M6 5H16L14.5 8L16 11H6" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    Fraud Flags
+                </button>
+            </nav>
+
+            <section id="panel-submit" class="panel active" role="tabpanel" aria-labelledby="tab-submit">
+                <h2>Submit New Transaction</h2>
+
+                <form class="transaction-form" id="transaction-form">
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="card-number-full">Card Number (Full)</label>
+                            <input type="text" id="card-number-full" name="cardNumberFull" placeholder="1234567890123456" autocomplete="off" inputmode="numeric">
+                        </div>
+                        <div class="form-field">
+                            <label for="card-last4">Last 4 Digits</label>
+                            <input type="text" id="card-last4" name="cardLast4" placeholder="1234" inputmode="numeric" maxlength="4">
+                        </div>
+                        <div class="form-field">
+                            <label for="transaction-amount">Transaction Amount ($)</label>
+                            <input type="text" id="transaction-amount" name="transactionAmount" placeholder="99.99" inputmode="decimal">
+                        </div>
+                        <div class="form-field">
+                            <label for="merchant-name">Merchant Name</label>
+                            <input type="text" id="merchant-name" name="merchantName" placeholder="Amazon Store" autocomplete="organization">
+                        </div>
+                        <div class="form-field">
+                            <label for="merchant-category">Merchant Category</label>
+                            <div class="select-wrapper">
+                                <select id="merchant-category" name="merchantCategory">
+                                    <option>Retail</option>
+                                    <option>Travel</option>
+                                    <option>Restaurants</option>
+                                    <option>Groceries</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" name="location" placeholder="New York, USA" autocomplete="address-level2">
+                        </div>
+                        <div class="form-field">
+                            <label for="ip-address">IP Address (if online)</label>
+                            <input type="text" id="ip-address" name="ipAddress" placeholder="192.168.1.1" inputmode="numeric">
+                        </div>
+                        <div class="form-field checkbox">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="online-transaction" name="onlineTransaction">
+                                <span>Online Transaction</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="primary-btn">Check Transaction</button>
+                </form>
+            </section>
+
+            <section id="panel-all" class="panel" role="tabpanel" aria-labelledby="tab-all" hidden>
+                <h2 class="sr-only">All Transactions</h2>
+                <div class="transactions-card">
+                    <div class="transactions-card__header">
+                        <div class="transactions-card__title">
+                            <h3>Recent Transactions</h3>
+                            <p>Real-time monitoring updates across your card portfolio.</p>
+                        </div>
+                        <button type="button" class="secondary-btn" id="refresh-transactions">Refresh</button>
+                    </div>
+
+                    <div class="transactions-table" role="table" aria-label="Recent transactions">
+                        <div class="transactions-table__head" role="row">
+                            <span role="columnheader">Card</span>
+                            <span role="columnheader">Amount</span>
+                            <span role="columnheader">Merchant</span>
+                            <span role="columnheader">Location</span>
+                            <span role="columnheader">Date</span>
+                            <span role="columnheader">Status</span>
+                        </div>
+                        <div class="transactions-table__body" id="transactions-list" role="rowgroup"></div>
+                        <p class="transactions-empty" id="transactions-empty" role="status">No transactions available yet.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="panel-flags" class="panel" role="tabpanel" aria-labelledby="tab-flags" hidden>
+                <h2 class="sr-only">Fraud Flags</h2>
+                <div class="transactions-card transactions-card--alerts">
+                    <div class="transactions-card__header">
+                        <div class="transactions-card__title">
+                            <h3>Fraud Alerts</h3>
+                            <p>Review transactions that triggered automated risk rules.</p>
+                        </div>
+                    </div>
+
+                    <div class="transactions-table" role="table" aria-label="Flagged transactions">
+                        <div class="transactions-table__head" role="row">
+                            <span role="columnheader">Card</span>
+                            <span role="columnheader">Amount</span>
+                            <span role="columnheader">Merchant</span>
+                            <span role="columnheader">Location</span>
+                            <span role="columnheader">Date</span>
+                            <span role="columnheader">Status</span>
+                        </div>
+                        <div class="transactions-table__body" id="flags-list" role="rowgroup"></div>
+                        <p class="transactions-empty" id="flags-empty" role="status">No fraud alerts at this moment.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <aside class="detail-drawer" id="transaction-detail" aria-hidden="true">
+            <div class="detail-drawer__backdrop" data-close-detail></div>
+            <div class="detail-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+                <header class="detail-drawer__header">
+                    <button type="button" class="detail-drawer__back" id="detail-back" aria-label="Back to list">
+                        <span aria-hidden="true">←</span>
+                        Back
+                    </button>
+                    <h2 id="detail-title">Flagged Transaction Details</h2>
+                </header>
+
+                <section class="detail-section">
+                    <h3>Transaction Summary</h3>
+                    <div class="summary-grid">
+                        <article>
+                            <p class="summary-label">Merchant</p>
+                            <p class="summary-value" id="detail-merchant">—</p>
+                        </article>
+                        <article>
+                            <p class="summary-label">Amount</p>
+                            <p class="summary-value" id="detail-amount">—</p>
+                        </article>
+                        <article>
+                            <p class="summary-label">Date &amp; Time</p>
+                            <p class="summary-value" id="detail-date">—</p>
+                        </article>
+                        <article id="detail-window-card">
+                            <p class="summary-label">Last 15 min Activity</p>
+                            <p class="summary-value" id="detail-window-count">—</p>
+                            <p class="summary-subvalue" id="detail-window-amount">—</p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="detail-section">
+                    <h3>Reasons for Flag</h3>
+                    <div class="reasons-list" id="detail-reasons">
+                        <article class="reason-card">
+                            <span class="reason-icon" aria-hidden="true">⚠️</span>
+                            <div>
+                                <p class="reason-title">Unusual Location</p>
+                                <p class="reason-body">This transaction was made from a location not typically associated with your account.</p>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="detail-section detail-actions">
+                    <h3>Take Action</h3>
+                    <p>If you recognize this transaction, mark it as safe. If not, dispute it immediately to protect your account.</p>
+                    <div class="detail-actions__buttons">
+                        <button type="button" class="detail-btn detail-btn--primary" id="detail-mark-safe">Mark as Safe</button>
+                        <button type="button" class="detail-btn detail-btn--secondary" id="detail-dispute">Dispute Transaction</button>
+                    </div>
+                </section>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- TODO: Replace firebaseConfig placeholder values with your Firebase project settings -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>

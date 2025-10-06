@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FraudGuard - Sign Up</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+    <main class="signup-page">
+        <header class="page-heading">
+            <h1>SafeSwipe</h1>
+        </header>
+
+        <section class="signup-card" aria-labelledby="signup-title" role="form">
+            <header class="signup-header">
+                <h2 id="signup-title">Create an Account</h2>
+            </header>
+
+            <form class="signup-form" id="signup-form" novalidate>
+                <label class="field" for="signup-email">
+                    <span>Email</span>
+                    <input type="email" id="signup-email" name="email" placeholder="your.email@example.com" autocomplete="email" required>
+                    <p class="field-error" id="signup-email-error" role="alert"></p>
+                </label>
+
+                <label class="field password-field" for="signup-password">
+                    <span>Password</span>
+                    <div class="password-wrapper">
+                        <input type="password" id="signup-password" name="password" placeholder="Enter your password" autocomplete="new-password" required>
+                        <button type="button" class="toggle-password" data-target="signup-password" aria-label="Show password">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M2 12C2 12 5.5 5 12 5C18.5 5 22 12 22 12C22 12 18.5 19 12 19C5.5 19 2 12 2 12Z" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="field-error" id="signup-password-error" role="alert"></p>
+                </label>
+
+                <label class="field password-field" for="signup-confirm">
+                    <span>Confirm Password</span>
+                    <div class="password-wrapper">
+                        <input type="password" id="signup-confirm" name="confirmPassword" placeholder="Confirm your password" autocomplete="new-password" required>
+                        <button type="button" class="toggle-password" data-target="signup-confirm" aria-label="Show password">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M2 12C2 12 5.5 5 12 5C18.5 5 22 12 22 12C22 12 18.5 19 12 19C5.5 19 2 12 2 12Z" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="field-error" id="signup-confirm-error" role="alert"></p>
+                </label>
+
+                <button type="submit" class="signup-btn">Sign Up</button>
+
+                <p class="form-error" id="signup-error" role="alert"></p>
+
+                <p class="login-cta">Already have an account? <a href="login.html">Log in</a></p>
+            </form>
+        </section>
+    </main>
+
+    <script type="module" src="signup.js"></script>
+</body>
+</html>
